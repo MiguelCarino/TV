@@ -68,6 +68,11 @@ in your browser's `localStorage` and used solely for live-status, titles and
 handle resolution. The classic `live_stream?channel=…` embed is used as a fallback
 when no key is set (note: it only renders while a channel is actually live).
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install. To run a copy locally,
+serve this folder with `python3 -m http.server` and open http://localhost:8000/.
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
