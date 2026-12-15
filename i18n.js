@@ -7,6 +7,7 @@
 
 const I18N = {
     es: {
+      "JavaScript licence information": "Información de licencias de JavaScript",
       "failed {time}": "falló {time}",
       "More": "Más",
       "Channels": "Canales",
@@ -230,6 +231,7 @@ const I18N = {
         'Close stream': 'Cerrar el stream',
     },
     'pt-BR': {
+      "JavaScript licence information": "Informações de licença do JavaScript",
       "failed {time}": "falhou {time}",
       "More": "Mais",
       "Channels": "Canais",
@@ -444,6 +446,7 @@ const I18N = {
         'Close stream': 'Fechar o stream',
     },
     ja: {
+      "JavaScript licence information": "JavaScriptのライセンス情報",
       "failed {time}": "{time} に失敗",
       "More": "その他",
       "Channels": "チャンネル",
@@ -658,6 +661,7 @@ const I18N = {
         'Close stream': '配信を閉じる',
     },
     ru: {
+      "JavaScript licence information": "Сведения о лицензиях JavaScript",
       "failed {time}": "сбой в {time}",
       "More": "Ещё",
       "Channels": "Каналы",

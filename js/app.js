@@ -6,6 +6,14 @@
 (function () {
   'use strict';
 
+  // A channel logo that fails to load is removed, leaving the initials under it.
+  // One listener rather than an onerror attribute on each <img>: GNU LibreJS
+  // blocks inline handlers. Error events don't bubble, so it listens in capture.
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.hasAttribute('data-drop-broken')) t.remove();
+  }, true);
+
   /* ------------------------------------------------------------------ *
    * Storage helpers
    * ------------------------------------------------------------------ */
@@ -340,7 +348,7 @@
   function hueOf(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
   function avatarHTML(ch) {
     var bg = 'hsl(' + hueOf(ch.name) + ',45%,38%)';
-    var img = ch.logo ? '<img src="' + esc(ch.logo) + '" alt="" onerror="this.remove()">' : '';
+    var img = ch.logo ? '<img src="' + esc(ch.logo) + '" alt="" data-drop-broken>' : '';
     return '<div class="avatar" style="background:' + bg + '">' + esc(initials(ch.name)) + img + '</div>';
   }
 
@@ -788,7 +796,7 @@
     card.dataset.id = ch.id;
     card.innerHTML =
       '<div class="m-media"><div class="m-poster" style="background:hsl(' + hueOf(ch.name) + ',45%,28%)">' +
-        (ch.logo ? '<img src="' + esc(ch.logo) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span>' + esc(initials(ch.name)) + '</span>') +
+        (ch.logo ? '<img src="' + esc(ch.logo) + '" alt="" loading="lazy" data-drop-broken>' : '<span>' + esc(initials(ch.name)) + '</span>') +
       '</div></div>' +
       '<div class="m-overlay">' +
         '<div class="m-bar">' +
